@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erf 3555 beach house with roof terrace</title>
+<meta name="claude:search" content="Real-time 3D walkthrough of a proposed beach house in Swakopmund: two private bedroom wings joined by one large shared living hall with a roof terrace, firepit and braai on top, with floor plans, garage, and date and time sliders for sun and shadows.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bone:#f1ece2;--ink:#23201b;--soft:#6c6355;--line:#cfc5b3;--rust:#9b4a2c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#cfc6b6;color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+#stage{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;width:100%;height:100%}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--bone);font-weight:500;z-index:9}
+#wait i{display:block;width:220px;height:3px;background:var(--line)}#wait b{display:block;height:3px;width:4%;background:var(--ink)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px;pointer-events:none}
+.top>*{pointer-events:auto}
+.name{pointer-events:none;background:var(--bone);padding:10px 16px 11px;border-radius:3px;max-width:min(420px,58vw)}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.name p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;background:var(--bone);padding:4px;border-radius:3px}
+nav button,.fl button{border:0;background:none;min-height:44px;padding:0 14px;border-radius:2px;font-weight:500}
+nav button[aria-pressed=true],.fl button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+nav button[aria-expanded=true]{box-shadow:inset 0 -3px var(--rust)}
+#map{position:absolute;left:16px;bottom:16px;width:min(300px,44vw);background:var(--bone);border-radius:3px;padding:8px}
+#map svg{display:block;width:100%;height:auto}
+.fl{display:flex;gap:2px;margin-bottom:4px}.fl button{flex:1;padding:0 6px;font-size:14px}
+#hint{position:absolute;right:16px;bottom:16px;background:var(--bone);border-radius:3px;padding:10px 14px;font-size:14px;max-width:290px;color:var(--soft)}
+#hint strong{color:var(--ink);font-weight:600}
+#stick{position:absolute;right:22px;bottom:26px;width:124px;height:124px;border-radius:50%;background:rgba(241,236,226,.55);border:1px solid var(--bone);touch-action:none;display:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--bone)}
+.room{cursor:pointer}.room:hover .fillr,.room:focus-visible .fillr{fill:#e2d3b8}.room:focus-visible{outline:none}
+#plans{position:absolute;inset:0;background:var(--bone);overflow-y:auto;z-index:5;padding:20px 16px 48px}
+#plans .in{max-width:1180px;margin:0 auto}
+#plans header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+#plans header button{border:1px solid var(--ink);background:none;min-height:44px;padding:0 16px;border-radius:3px;font-weight:600}
+h2{font-size:32px;line-height:1.05;margin:0;font-weight:600;letter-spacing:-.015em}h3{font-size:19px;margin:0 0 6px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.two svg{width:100%;height:auto;display:block;background:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:32px}
+.facts p{margin:0 0 8px;max-width:62ch}table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px solid var(--line)}a{color:var(--rust)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px;margin:0 0 28px}.use>div{padding:18px 20px 20px;background:#fffdf8}.use>div:nth-child(2){background:#dfe9ea}.use>div:nth-child(3){background:#f3e0cf}.use p{margin:0 0 6px;max-width:58ch}.use p:last-child{margin:0}
+[hidden]{display:none!important}
+@media(pointer:coarse){#stick{display:block}#hint{display:none}}
+@media(max-width:700px){.top{padding:10px;gap:8px;flex-direction:column}h1{font-size:20px}nav{order:-1;align-self:stretch;justify-content:space-between}nav{justify-content:flex-start}nav button{padding:0 10px;font-size:15px}#map{left:10px;bottom:10px;width:46vw}.name{max-width:100%}.walk .name p.x{display:none}}
+#sun{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,calc(100vw - 690px));min-width:320px;background:var(--bone);border-radius:3px;padding:12px 16px 12px;font-size:14px;color:var(--ink)}
+#sun .head{display:flex;justify-content:space-between;align-items:center;margin:-4px -8px 4px 0}#sun h2{font-size:16px;margin:0}#sunHide{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:3px;min-height:32px;padding:0 12px;cursor:pointer}#sun label{display:flex;justify-content:space-between;font-weight:600}#sun output{font-weight:400}#sun input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--rust);cursor:pointer}#sun .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:start;color:var(--soft);margin-top:2px}#sun .foot span{flex:1 1 200px}#sun .lamps{flex:none;font-weight:400;gap:6px;align-items:center;white-space:nowrap;color:var(--ink)}#sun .lamps input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--rust)}
+@media(max-width:1010px){#sun{bottom:auto;top:118px;left:10px;right:10px;transform:none;width:auto;min-width:0}}
+</style>
+</head>
+<body>
+<div id="stage" tabindex="0" aria-label="3D view of the house. Use W A S D or the arrow keys to walk."></div>
+<div id="wait"><span id="say">Loading the house…</span><i><b id="bar"></b></i></div>
+<div class="top">
+  <div class="name" aria-live="polite"><h1 id="t">Erf 3555 beach house</h1><p id="s"></p></div>
+  <nav aria-label="View"><button id="b-walk" aria-pressed="false">Living hall</button><button id="b-walkA" aria-pressed="false">Unit A</button><button id="b-walkB" aria-pressed="false">Unit B</button><button id="b-walkR" aria-pressed="false">Roof</button><button id="b-beach" aria-pressed="true">Beach</button><button id="b-street" aria-pressed="false">Street</button><button id="b-air" aria-pressed="false">Aerial</button><button id="b-sun" aria-expanded="false" aria-controls="sun">Sun</button><button id="b-plans" aria-pressed="false">Plans</button></nav>
+</div>
+<div id="map" hidden><div class="fl"><button id="f0" aria-pressed="true">Ground</button><button id="f1" aria-pressed="false">Upstairs</button></div><div id="mini"></div></div>
+<div id="hint" hidden><strong>W A S D</strong> or arrow keys to walk, <strong>Shift</strong> to go faster. <strong>Drag</strong> to look, or <strong>click</strong> to look with the mouse and Esc to let go. Pick a room on the plan to jump there.</div>
+<section id="sun" hidden aria-label="Date and time of day">
+  <div class="head"><h2>Sun and light</h2><button id="sunHide" type="button">Hide</button></div>
+  <label for="day">Date <output id="dayText"></output></label><input id="day" type="range" min="1" max="365" value="359">
+  <label for="hour">Time <output id="hourText"></output></label><input id="hour" type="range" min="300" max="1260" step="5" value="1080">
+  <div class="foot"><span id="sunText"></span><label class="lamps"><input id="lamps" type="checkbox" checked> Lamps on</label></div>
+</section>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+<section id="plans" hidden aria-label="Floor plans"><div class="in">
+  <header><h2>Plans</h2><button id="close">Back to 3D</button></header>
+  <div class="use">
+    <div><h3>Shared: living hall and roof terrace</h3><p>An L-shaped kitchen with the sink at the street window, dining for ten and living in one room across the full depth of the house, with 4.7 m of sliding glass to the sea. A stair in the hall leads up to the terrace with firepit, braai and a table for eight.</p></div>
+    <div><h3>Unit A: 2 bedrooms, sleeps 4</h3><p>The small guest home in the north wing. A small living kitchen opens to the sea and the lawn. It has a TV wall opposite the sofa, a round table for four in the middle, and a washing machine in the cupboard under the stairs. Two bedrooms and one bathroom are upstairs.</p></div>
+    <div><h3>Unit B: 3 bedrooms, sleeps 6</h3><p>The main home in the south wing. The garden and sea bedrooms have en suite bathrooms, and the street bedroom uses the one off the hallway. The hallway has its own door to the roof terrace. An open stair leads up from the living hall.</p></div>
+  </div>
+  <div class="two"><div><h3>Ground floor and site</h3><div id="p0"></div></div><div><h3>Upper floor</h3><div id="p1"></div></div></div>
+  <div class="facts">
+    <div><h3>Shared rooms</h3><table id="areasS"></table></div>
+    <div><h3>Unit A rooms</h3><table id="areasA"></table></div>
+    <div><h3>Unit B rooms</h3><table id="areasB"></table></div>
+    <div><h3>Size and position</h3><table id="size"></table></div>
+    <div><h3>Three ways to use it</h3>
+      <p><strong>Live in B, rent out A.</strong> Lock the door between unit A and the living hall. Guests have their own gate in the north wall, front door, living kitchen and bathroom, and you keep the hall and the roof terrace.</p>
+      <p><strong>Rent out both.</strong> Unit A cooks in its own small kitchen and unit B uses the living hall. Lock the door between them and the two parties share only the front garden. A privacy wall separates the beach terraces, and each has its own opening to the beach. The roof terrace then belongs to unit B, and unit A has the braai on the north terrace.</p>
+      <p><strong>One big house.</strong> Leave the door to unit A open for five bedrooms, four bathrooms, a guest toilet and one living hall.</p></div>
+    <div><h3>Made for beach days</h3>
+      <p>Each wing has an outdoor shower on the terrace, and both front doors have a bench with baskets for sandy shoes. All ground floors are stone.</p>
+      <p>The guest toilet is right beside the beach terrace, under the stair to the roof. Washer and dryer are built into the garage wall under unit B's stairs, with a tall storage niche beside them and more shelves above the SUV. Surfboards hang on the south wall. An outdoor tap sits between the garage door and the kitchen window.</p>
+      <p>Unit A's living kitchen has a second glass door to the lawn, on the sunny north side and close to the braai. A gate near the corner palm leads from the open strip next to the erf over stepping stones to unit A's front door.</p></div>
+    <div><h3>Cars and garage</h3>
+      <p>The pickup in the garage has the size of a <a href="https://auto-data.net/en/toyota-hilux-double-cab-viii-facelift-2024-2.4d-150hp-4x4-51426">Toyota Hilux double cab</a>: 5.33 m long, 1.86 m wide without mirrors and 1.82 m high. Its closed roof tent is 37 cm thick, like the <a href="https://www.alu-cab.com/products/rt-2s/">Alu-Cab RT-2S</a>. With roof bars the total height is about 2.25 m.</p>
+      <p>The garage is 6.2 m deep and its door gives 2.4 m clear height. That leaves about 15 cm above the tent. Measure your own car and tent before the door is ordered.</p>
+      <p>Beside it stands a <a href="https://en.wikipedia.org/wiki/Toyota_Corolla_Cross">Corolla Cross</a> sized SUV, and on the driveway a <a href="https://www.carexpert.com.au/suzuki/jimny/2024/dimensions">Suzuki Jimny</a> sized 4x4. The electric gate has two leaves that slide behind the wall. The space between it and the garage is about 4.6 m deep, so the Hilux has to stand in the garage for the gate to close.</p></div>
+    <div><h3>About the sun and light</h3>
+      <p>The sun position is calculated for Swakopmund in Namibian time. Shadows are drawn live. Daylight and reflected light in the rooms follow the date and time.</p>
+      <p>The sky is always clear here, so the coastal fog is not shown. Neighbouring buildings are only roughly placed, so check their shadows on site.</p></div>
+    <div><h3>The roof terrace</h3>
+      <p>The two wings stand one storey higher than the terrace and shelter it from the north and south. A 1.4 m glass screen softens the wind from the sea, and a solid wall closes it towards the street.</p>
+      <p>The firepit is planned for gas, so no embers blow onto the roof. The braai burns wood or charcoal and needs a spark arrestor on its chimney. Both stand about 2 m from the nearest eaves. Have these clearances confirmed.</p>
+      <p>The terrace, the braai and a full party are heavy, and the hall spans 6.2 m without columns. The beams will probably be steel clad in timber, and an engineer has to size them. The roof also needs falls, drains and careful waterproofing against the wing walls.</p>
+      <p>No bedroom window looks onto the terrace, but voices and smoke will reach the rooms beside it.</p></div>
+    <div><h3>Permission to build and to let</h3>
+      <p>I could not find the rule for two units on this erf. With its own small kitchen, unit A may count as a second home, so ask the municipality how it would classify this plan.</p>
+      <p>The municipality's <a href="https://swakopmun.com/uploads/files/xrmvuk8zw1l7sij.pdf">2011 accommodation policy</a> covers guesthouses, pensions and bed and breakfasts. It asks for council consent and neighbours' written consent, and limits the letting part to 40% of the house's floor area in the Single Residential zone.</p>
+      <p>Airbnb hosts must <a href="https://thebrief.com.na/2025/02/ntb-cracks-down-on-unregistered-airbnb-operators/">register with the Namibia Tourism Board</a> before they take guests.</p></div>
+    <div><h3>The building itself</h3>
+      <p>The house stays inside the boundaries of the first option: south wall on the border, 3 m to the beach and north sides, 5 m to the street. These setbacks are assumptions, and a wall on the border normally needs a relaxation and the neighbour's consent.</p>
+      <p>The long upstairs window sits in that border wall and looks towards the neighbour. Windows on a boundary are often restricted for fire safety and privacy, so clear it with the municipality and the neighbour before you rely on it. Fixed, fire-rated or frosted glass may be required.</p>
+      <p>Both roofs have the same hipped shape and pitch. The south roof stops at the border and drains into a gutter on the house's own side. The balconies reach 1.4 m into the assumed beach setback, and the ridge is well under the 8 m height limit.</p>
+      <p>The gate and the parking on the open strip to the north depend on who owns that strip, which is not confirmed yet.</p>
+      <p>This is a concept. A registered architect and a structural engineer need to develop it before submission.</p></div>
+  </div></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="site-data.js"></script><script src="builder.js"></script><script src="house.js"></script><script src="cars.js"></script><script src="interior.js"></script><script src="garden.js"></script><script src="scene.js"></script>
+<script src="context.js"></script><script src="materials.js"></script><script src="plans.js"></script><script src="sun.js"></script><script src="light.js"></script><script src="app.js"></script>
+</body>
+</html>
