@@ -1,7 +1,7 @@
 /* Erf 3555, Swakopmund: option 3, two private wings joined by one shared living hall that opens to the sea, with a roof terrace on top of the hall. Furniture is in interior.js.
    PLAN holds the main dimensions. F0 / F1 = finished floor levels, heights above natural ground. */
-const PLAN = { F0: 0.15, F1: 3.15, C0: 2.85, C1: 5.75, plate: 5.85, pitch: 17, south: 20.3, HC: 3.15, RT: 3.6, // HC = hall ceiling, RT = roof terrace floor. The 45 cm between them holds ceiling boards, slab, insulation, falls, waterproofing and paving on pads
-  stairU: { x0: 15.25, xf: 16.25, xl: 18.669, xe: 19.66, z0: 12.1, zm: 13.1, z1: 14.2, y0: 0.04, nu: 13, nl: 5, g: 0.263 }, // outside stair: upper flight x0 to xl with nu treads, landing xl to xe, lower flight with nl treads back from xl; the store starts at xf
+const PLAN = { F0: 0.15, F1: 3.15, C0: 2.85, C1: 5.75, plate: 5.85, pitch: 17, south: 20.3, HC: 3.15, RT: 3.6, DK: 3.15, // DK = gym deck on the garage. HC = hall ceiling, RT = roof terrace floor. The 45 cm between them holds ceiling boards, slab, insulation, falls, waterproofing and paving on pads
+  stairU: { x0: 15.25, xu: 16.119, xf: 16.25, xl: 18.669, xe: 19.66, z0: 12.1, zm: 13.1, z1: 14.2, y0: 0.04, nu: 10, nl: 8, g: 0.255 }, // outside stair: top landing x0 to xu, where the gym deck is entered, upper flight xu to xl with nu treads, landing xl to xe, lower flight with nl treads back from xl; the store starts at xf
  
   stairA: { x0: 7.7, x1: 11.45, z0: 3.3, z1: 4.25, n: 16, well: 10.95, rail: 9.35 }, stairB: { x0: 7.55, x1: 8.6, z0: 15.4, z1: 19.15, n: 16 } };
 /* Unit B = south wing, the main home. Unit A = north wing, the small guest home. S = shared by both. */
@@ -276,45 +276,59 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
   const { cyl: pipe } = B, gy = PLAN.plate - 0.5 * tm + 0.02;
   for (const [x0, x1, z0, z1] of [[2.75, 13.5, 8.525, 8.63], [2.75, 15.75, 13.57, 13.675], [2.75, 15.75, se + 0.025, se + 0.13]]) { box('zinc', x0, gy, z0, x1, gy + 0.012, z1); for (const z of [z0, z1 - 0.008]) box('zinc', x0, gy, z, x1, gy + 0.1, z + 0.008); for (const x of [x0, x1 - 0.008]) box('zinc', x, gy, z0, x + 0.008, gy + 0.1, z1); }
   for (const [x, zg, zw] of [[12.92, 8.58, 8.06], [13.45, 13.62, 14.14]]) { beam('zinc', [x, gy + 0.03, zg], [x, gy - 0.2, zw], 0.07, 0.07); pipe('zinc', x, RT + 0.02, zw, 0.035, 0.035, gy - 0.2 - RT, 12); }
-  beam('zinc', [15.3, gy + 0.03, se + 0.07], [15.3, gy - 0.25, 19.86], 0.07, 0.07); pipe('zinc', 15.32, 3.02, 19.86, 0.035, 0.035, gy - 3.27, 12); // the south gutter drains onto the roof of the garage
+  beam('zinc', [15.3, gy + 0.03, se + 0.07], [15.3, gy - 0.25, 19.86], 0.07, 0.07); pipe('zinc', 15.32, PLAN.DK + 0.02, 19.86, 0.035, 0.035, gy - 0.27 - PLAN.DK, 12); // the south gutter drains into the floor channel of the gym deck
   const grate = (x0, z0, x1, z1) => { box('black', x0, RT, z0, x1, RT + 0.003, z1); const long = x1 - x0 > z1 - z0, L = long ? x1 - x0 : z1 - z0, n = Math.round(L / 0.12); for (let i = 0; i < n; i++) { const a = i * L / n + 0.01, b = (i + 1) * L / n - 0.01; long ? box('steel', x0 + a, RT + 0.003, z0 + 0.01, x0 + b, RT + 0.006, z1 - 0.01) : box('steel', x0 + 0.01, RT + 0.003, z0 + a, x1 - 0.01, RT + 0.006, z0 + b); } };
   grate(8.95, 14.06, 10.95, 14.19); grate(3.36, 8.1, 3.5, 14.0);                                          // in front of the hallway door, and along the railing
   pipe('zinc', 3.2, 0.13, 8.1, 0.035, 0.035, RT - 0.2 - 0.13, 12); box('zinc', 13.02, RT - 0.42, 7.5, 13.22, RT - 0.2, 7.7); pipe('zinc', 13.12, 0.02, 7.6, 0.035, 0.035, RT - 0.44, 12); // down the beach front, and in the corner beside unit A
 
-  // ---------- roof of the garage extension: the same hips, pitch and shingles, low enough to end under the upstairs window sill ----------
-  { // walls end at GP. Eaves: 50 cm all round like the wing above, except beside the stair (west of S), where a gutter lies on the wall instead
-    const h = { y: GP, t: tm }, W = 15.25, E = 21.25, N = 13.7, S = 19.74, zg = 14.33, R = [20.75 - dr, zr, dr], RW = [W, zr, dr];
-    box('plaster', W, GP, 14.5, 20.45, GP + 0.08, 20.0, { cell: 0.4 }); // ceiling
-    roof(h, [[[20.62, zg, 0.13], [W, zg, 0.13], RW, R], [[E, N, -0.5], [S, N, -0.5], [S, zg, 0.13], [20.62, zg, 0.13]], [[W, se, -0.5], [E, se, -0.5], R, RW], [[E, se, -0.5], [E, N, -0.5], R]]);
-    edge(h, W, se, E, se); edge(h, E, N, E, se); edge(h, S, N, E, N); // fascias
-    beam('trim', [S, GP - 0.5 * tm + th / 2, N], [S, GP + 0.14 * tm + th / 2, zg + 0.03], 0.05, th + 0.05, -th / 2 - 0.02); box('trim', W, GP, zg, S, GP + 0.13 * tm + th, zg + 0.02);
-    for (const [a, b] of [[[E, N, -0.5], R], [[E, se, -0.5], R], [RW, R]]) cap(h, a, b);
-    for (const z of [zg, se]) { const d = z === zg ? 0.13 : -0.5; beam('zinc', [W + 0.015, h.y + d * tm + th + 0.02, z], [W + 0.015, h.y + dr * tm + th + 0.02, zr], 0.03, 0.1); } // flashing against the house wall
-    for (let x = 15.5; x < 20.7; x += 0.7) tail(h, x, sb, 0, 1); for (let z = 14.5; z < 20.2; z += 0.7) tail(h, 20.75, z, 1, 0); tail(h, 19.95, 14.2, 0, -1); tail(h, 20.65, 14.2, 0, -1);
-    const y = GP - 0.5 * tm + 0.02; for (const [x0, z0, z1] of [[W, se + 0.025, se + 0.13], [S, N - 0.13, N - 0.025]]) { box('zinc', x0, y, z0, E, y + 0.012, z1); for (const z of [z0, z1 - 0.008]) box('zinc', x0, y, z, E, y + 0.1, z + 0.008); for (const x of [x0, E - 0.008]) box('zinc', x, y, z0, x + 0.008, y + 0.1, z1); }
-    box('zinc', W, GP, 14.2, S, GP + 0.012, zg); box('zinc', W, GP, 14.2, S, GP + 0.1, 14.21); box('zinc', S, GP - 0.1, 14.12, 20.44, GP - 0.03, 14.2); beam('zinc', [20.4, y + 0.03, N - 0.07], [20.4, y - 0.2, 14.13], 0.07, 0.07); pipe('zinc', 20.4, 0.04, 14.13, 0.035, 0.035, GP - 0.1, 12); // stair side: drains beside the bins
-    beam('zinc', [20.8, y + 0.03, se + 0.07], [20.8, y - 0.2, 20.22], 0.07, 0.07); pipe('zinc', 20.8, 0.08, 20.22, 0.035, 0.035, y - 0.28, 12); // border side: drains at the street corner
-  }
-  // ---------- outside stair to the roof terrace: a long upper flight from the terrace edge, a landing and a short lower flight beside it, 20 rises of 17.8 cm, between solid walls ----------
+  // ---------- flat roof of the garage extension: the gym deck, level with the upper floor. Its wall beside the stair follows with the stair ----------
+  const frost = (ax, p, a, b, y0, y1) => { // one pane of frosted glass between two pillars, in a slim steel channel
+    const put = (m, s, e, lo, hi, t, o) => ax === 'x' ? box(m, s, lo, p - t, e, hi, p + t, o) : box(m, p - t, lo, s, p + t, hi, e, o); put('steel', a, b, y0, y0 + 0.05, 0.025); put('frosted', a + 0.01, b - 0.01, y0 + 0.05, y1, 0.009, { cell: 0.25 }); };
+  const DK = PLAN.DK, DW = 15.25, DE = 20.75, DN = 14.2, DS = 20.3, DT = DK + 1.1; // DT = top of the guard walls
   {
-    const { x0: X0, xf: XF, xl: XL, xe: XE, z0: Z0, zm: ZM, z1: Z1, y0, nu, nl, g } = PLAN.stairU, r = (RT - y0) / 20, yl = y0 + (nl + 1) * r, S = 0.1, XB = XL - nl * g; // XB = foot of the lower flight, XF = front of the store, XL..XE = landing, ZM = wall between the flights, S = wall thickness
-    const up = x => yl + ((XL - x) / g + 0.5) * r + 1.1, low = x => y0 + ((x - XB) / g + 0.5) * r + 1.1; // tops of the raked walls: 1 m above the front edge of each step
-    const sof = x => yl + (XL - x) / g * r - 0.092, top = low(XL), XG = XL - (GP - 0.02 + 0.092 - yl) / r * g, XD = XL - Math.ceil((GP - 1.1 - yl) / r - 0.5) * g; // sof = sloping ceiling below the upper flight, XG = where it passes the top of the garage wall, XD = lower end of the wall on the garage side
+    box('plaster', DW, GP, DN + 0.1, DE - 0.15, DK - 0.05, DS - 0.15, { cell: 0.3, skip: 'nsew' }); quad('stone', [DW, DK, DS - 0.15], [DE - 0.15, DK, DS - 0.15], [DE - 0.15, DK, DN + 0.1], [DW, DK, DN + 0.1], { cell: 0.2 }); floors.push({ r: [DW, DN + 0.1, DE, DS], y: DK });
+    // the neighbour's side and the street side match: a solid base of 44 cm, plastered pillars with stone caps like those of the front fence, and frosted glass up to 1.8 m above the deck
+    const DB = DK + 0.4, DG = DK + 1.8, PW = 0.25, PT = DG + 0.05, WT = 0.15, bays = (a, b) => [0, 1, 2, 3].map(i => a + i * (b - a - PW) / 3); // PW = pillar width, PT = pillar top, bays = where each pillar starts
+    box('plaster', DW, GP, DS - WT, DE, DB, DS, { cell: 0.25, skip: 'w' }); box('plaster', DE - WT, GP, DN, DE, DB, DS - WT, { cell: 0.25, skip: 's' }); solid(DW, GP, DS - WT, DE, PT, DS); solid(DE - WT, GP, DN, DE, PT, DS);
+    const px = bays(DW, DE), pz = bays(DN, DS);
+    px.forEach((x, i) => { const e = i === 3 ? DE - WT : x + PW, c = i === 3 ? 0 : 0.02; box('plaster', x, DB, DS - WT, e, PT, DS, { cell: 0.25, skip: i === 3 ? 'be' : i ? 'b' : 'bw' }); box('stone', i ? x - 0.02 : x, PT, DS - WT - 0.02, e + c - (i === 3 ? 0.02 : 0), PT + 0.04, DS); // the corner pillar is an L: 25 cm wide on both sides
+      if (i < 3) { box('stone', e, DB, DS - WT - 0.02, px[i + 1], DB + 0.04, DS); frost('x', DS - WT / 2, e, px[i + 1], DB + 0.04, DG); } });
+    pz.forEach((z, i) => { const e = z + PW; box('plaster', DE - WT, DB, z, DE, PT, e, { cell: 0.25, skip: 'b' }); box('stone', DE - WT - 0.02, PT, z - 0.02, DE + 0.02, PT + 0.04, i === 3 ? DS : e + 0.02);
+      if (i < 3) { box('stone', DE - WT - 0.02, DB, e, DE + 0.02, DB + 0.04, pz[i + 1]); frost('z', DE - WT / 2, e, pz[i + 1], DB + 0.04, DG); } });
+    box('black', DW + 0.1, DK, DS - 0.3, DE - 0.2, DK + 0.003, DS - 0.18); for (let x = DW + 0.12; x < DE - 0.3; x += 0.12) box('steel', x, DK + 0.003, DS - 0.29, x + 0.1, DK + 0.006, DS - 0.19); // floor channel, also takes the gutter of the wing
+    box('zinc', DE, DK - 0.32, DS - 0.32, DE + 0.12, DK - 0.1, DS - 0.16); pipe('zinc', DE + 0.06, 0.08, DS - 0.24, 0.035, 0.035, DK - 0.4, 12); // rainwater head and downpipe at the street corner
+    plan[1].walls.push([DW, DS - 0.15, DE, DS], [DE - 0.15, DN, DE, DS]);
+    rooms.push({ unit: 'S', lv: 1, out: 1, y: DK, name: 'Gym deck', rects: [[DW, DN + 0.1, DE - 0.15, DS - 0.15]], area: 5.35 * 5.85, at: [16.35, 17.0], yaw: 72, note: 'On top of the garage, with a sauna and an outdoor shower. Sheltered from the sea wind, sunny in the morning' });
+  }
+  // ---------- outside stair to the roof terrace: a landing at the terrace edge, an upper flight, a second landing and a lower flight beside it, 20 rises of 17.8 cm, between solid walls ----------
+  {
+    const { x0: X0, xu: XU, xf: XF, xl: XL, xe: XE, z0: Z0, zm: ZM, z1: Z1, y0, nu, nl, g } = PLAN.stairU, r = (RT - y0) / 20, yl = y0 + (nl + 1) * r, S = 0.1, XB = XL - nl * g; // XB = foot of the lower flight, XF = front of the store, XL..XE = landing, ZM = wall between the flights, S = wall thickness
+    const up = x => yl + (Math.min((XL - x) / g, nu) + 0.5) * r + 1.1, low = x => y0 + ((x - XB) / g + 0.5) * r + 1.1; // tops of the raked walls: 1 m above the front edge of each step
+    const sof = x => yl + Math.min((XL - x) / g, nu) * r - 0.092, top = low(XL), XG = XL - (GP + 0.092 - yl) / r * g, XR = XL - ((DT - 1.1 - yl) / r - 0.5) * g, wt = x => Math.max(DT, up(x)); // sof = ceiling below the upper flight, XG = where it passes the top of the garage wall, XR = where the wall between stair and gym deck stops sloping, wt = its top
     const side = (d, z, a, b, a0, b0, a1, b1) => quad('plaster', ...(d > 0 ? [[a, a0, z], [b, b0, z], [b, b1, z], [a, a1, z]] : [[b, b0, z], [a, a0, z], [a, a1, z], [b, b1, z]]), { cell: 0.3 }); // wall face looking to +z or -z, from a0/b0 up to a1/b1
     const end = (d, x, z0, z1, y0, y1) => quad('plaster', ...(d > 0 ? [[x, y0, z1], [x, y0, z0], [x, y1, z0], [x, y1, z1]] : [[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]]), { cell: 0.3 });
     const rake = (a, b, z, top, base) => { // wall along x with a sloping top and a stone coping: underside, coping and colliders. Its faces follow below, cut at the steps so that no light crosses from the store to the stair
       quad('plaster', [a, base(a), z], [b, base(b), z], [b, base(b), z + S], [a, base(a), z + S]);
       beam('stone', [a, top(a) + 0.04, z + S / 2], [b, top(b) + 0.04, z + S / 2], S + 0.04, 0.045); const m = Math.ceil((b - a) / 0.27); for (let k = 0; k < m; k++) { const p = a + (b - a) * k / m, q = a + (b - a) * (k + 1) / m, c = (p + q) / 2; solid(p, base(c), z, q, top(c), z + S); } };
-    const ground = () => 0, flat = () => GP - 0.02;
+    const ground = () => 0;
     rake(XB, XL, Z0, low, ground); side(-1, Z0, XB, XL, 0, 0, low(XB), low(XL)); end(-1, XB, Z0, Z0 + S, 0, low(XB)); // outer wall of the lower flight
-    rake(XF, XL, ZM, up, ground); rake(X0, XF, ZM, up, sof); side(-1, ZM, XF, XL, 0, 0, up(XF), up(XL)); side(-1, ZM, X0, XF, sof(X0), sof(XF), up(X0), up(XF)); side(1, ZM + S, XF, XL, 0, 0, sof(XF), sof(XL)); end(-1, XF, ZM, ZM + S, 0, sof(XF)); end(1, XL, ZM, ZM + S, 0, yl); end(1, XL, ZM, ZM + S, yl, up(XL)); // wall between the flights
-    rake(X0, XG, Z1 - S, up, flat); rake(XG, XD, Z1 - S, up, sof); side(1, Z1, X0, XD, GP, GP, up(X0), up(XD)); side(-1, Z1 - S, X0, XG, GP - 0.02, GP - 0.02, sof(X0), sof(XG)); end(1, XD, Z1 - S, Z1, sof(XD), up(XD)); // garage side, as far down as the garage wall itself is too low
+    rake(XF, XL, ZM, up, ground); side(-1, ZM, XF, XL, 0, 0, up(XF), up(XL)); for (const [a, b] of [[X0, XU], [XU, XF]]) { rake(a, b, ZM, up, sof); side(-1, ZM, a, b, sof(a), sof(b), up(a), up(b)); } side(1, ZM + S, XF, XL, 0, 0, sof(XF), sof(XL)); end(-1, XF, ZM, ZM + S, 0, sof(XF)); end(1, XL, ZM, ZM + S, 0, yl); end(1, XL, ZM, ZM + S, yl, up(XL)); // wall between the flights
+{ // wall between the stair and the gym deck: it stands on the garage wall, at least 1.1 m above the deck and 1 m above the steps
+      box('plaster', XU, GP, Z1, XL, DT, Z1 + S, { cell: 0.25, skip: 'n' }); box('plaster', XL, GP, Z1, DE - 0.15, DT, Z1 + S, { cell: 0.25, skip: 'w' }); solid(XU, GP, Z1, DE, DT + 0.04, Z1 + S);
+      side(1, Z1 + S, XU, XR, DT, DT, up(XU), DT + 0.002); end(-1, XU, Z1, Z1 + S, DT, up(XU)); beam('stone', [XU, up(XU) + 0.04, Z1 + S / 2], [XR, DT + 0.04, Z1 + S / 2], S + 0.04, 0.045); box('stone', XR, DT, Z1 - 0.02, DE - 0.15, DT + 0.04, Z1 + S + 0.02);
+      side(-1, Z1, X0, XU, GP, GP, sof(X0), sof(XU)); side(-1, Z1, XU, XG, GP, GP, sof(XU), GP + 0.002); // seen from the passage and the store
+      // way in from the top landing: threshold, then three low steps of 15 cm down to the deck, and a slatted gate standing open
+      box('plaster', X0, GP, Z1, XU, RT - 0.04, Z1 + S, { skip: 'wn' }); box('stone', X0, RT - 0.04, Z1, XU, RT, Z1 + S + 0.02, { skip: 'wn' });
+      for (let i = 1; i < 3; i++) { const y = RT - i * (RT - DK) / 3, z = Z1 + S + (i - 1) * 0.28; box('plaster', X0, DK, z, XU, y - 0.04, z + 0.28, { skip: 'wbn' }); box('stone', X0, y - 0.04, z, XU, y, z + 0.3, { skip: 'wn' }); floors.push({ r: [X0, z, XU, z + 0.28], y }); }
+      for (const y of [0.1, 0.94]) box('black', XU - 0.045, RT + y, Z1 + S + 0.02, XU - 0.02, RT + y + 0.04, Z1 + S + 0.82); for (let z = Z1 + S + 0.03; z < Z1 + S + 0.8; z += 0.105) box('slat', XU - 0.02, RT + 0.06, z, XU, RT + 1.0, z + 0.07, { grain: 'y', cell: 0.5 });
+    }
     for (let k = 1; k <= nl; k++) { const y = y0 + k * r, a = XB + (k - 1) * g; box('plaster', a, 0, Z0 + S, a + g, y - 0.04, ZM); box('stone', a - 0.02, y - 0.04, Z0 + S, a + g, y, ZM); solid(a, 0, Z0 + S, a + g, y - 0.35, ZM); side(1, Z0 + S, a, a + g, y, y, low(a), low(a + g)); } // lower flight on solid masonry
-    for (let k = 1; k <= nu; k++) { const u = yl + k * r, c = XL - k * g, w = c + g / 2 < XD; end(1, c + g, ZM + S, Z1, u - r, u - 0.04); box('stone', c, u - 0.04, ZM + S, c + g + 0.02, u, Z1); // upper flight climbs west over the store and the passage
-      side(1, ZM + S, c, c + g, u, u, up(c), up(c + g)); w ? side(-1, Z1 - S, c, c + g, u, u, up(c), up(c + g)) : side(-1, Z1 - 0.004, c, c + g, u, u, GP, GP); }
-    quad('plaster', [X0 - 0.02, sof(X0 - 0.02), ZM + S], [XL, sof(XL), ZM + S], [XL, sof(XL), Z1], [X0 - 0.02, sof(X0 - 0.02), Z1], { cell: 0.25 }); // closed ceiling under the upper flight
-    end(1, X0 + 0.004, ZM, Z1 + 0.01, 0.13, sof(X0)); end(-1, XL - 0.003, ZM + S, Z1, yl - 0.2, sof(XL) + 0.01); end(-1, X0, ZM, ZM + S, sof(X0), up(X0)); end(-1, X0, Z1 - S, Z1, GP, up(X0)); // house wall in the passage, edge of the landing, upper ends of the walls
-    floors.push({ r: [XB, Z0, XL, ZM], ramp: x => y0 + ((x - XB) / g + 0.6) * r }, { r: [X0, ZM, XL, Z1], ramp: x => yl + ((XL - x) / g + 0.6) * r }, { r: [XL, Z0, XE, Z1], y: yl });
+    for (let k = 1; k <= nu; k++) { const u = yl + k * r, c = XL - k * g, lo = Math.max(u, GP); end(1, c + g, ZM + S, Z1, u - r, u - 0.04); box('stone', c, u - 0.04, ZM + S, c + g + 0.02, u, Z1); // upper flight climbs west over the store and the passage
+      side(1, ZM + S, c, c + g, u, u, up(c), up(c + g)); side(-1, Z1, c, c + g, lo, lo, wt(c), wt(c + g)); if (u < GP) side(-1, Z1 - 0.004, c, c + g, u, u, GP, GP); }
+    end(1, XU, ZM + S, Z1, yl + nu * r, RT - 0.04); box('stone', X0, RT - 0.04, ZM + S, XU + 0.02, RT, Z1, { skip: 'w' }); side(1, ZM + S, X0, XU, RT, RT, up(X0), up(XU)); // top landing
+    quad('plaster', [X0 - 0.02, sof(X0), ZM + S], [XU, sof(XU), ZM + S], [XU, sof(XU), Z1], [X0 - 0.02, sof(X0), Z1], { cell: 0.25 }); quad('plaster', [XU, sof(XU), ZM + S], [XL, sof(XL), ZM + S], [XL, sof(XL), Z1], [XU, sof(XU), Z1], { cell: 0.25 }); // closed ceiling under the upper flight
+    end(1, X0 + 0.004, ZM, Z1 + 0.01, 0.13, sof(X0)); end(-1, XL - 0.003, ZM + S, Z1, yl - 0.2, sof(XL) + 0.01); end(-1, X0, ZM, ZM + S, sof(X0), up(X0)); // house wall in the passage, edge of the landing, upper end of the wall
+    floors.push({ r: [XB, Z0, XL, ZM], ramp: x => y0 + ((x - XB) / g + 0.6) * r }, { r: [XU, ZM, XL, Z1], ramp: x => yl + ((XL - x) / g + 0.6) * r }, { r: [X0, ZM, XU, Z1 + S], y: RT }, { r: [XL, Z0, XE, Z1], y: yl });
     box('plaster', XL, yl - 0.2, Z0 + S, XE - S, yl - 0.04, Z1); box('stone', XL, yl - 0.04, Z0 + S, XE - S, yl, Z1); side(-1, Z1 - 0.004, XL, XE - S, yl, yl, GP, GP); // landing
     for (const q of [[XL, Z0, XE, Z0 + S], [XE - S, Z0 + S, XE, Z1]]) { box('plaster', q[0], 0, q[1], q[2], yl, q[3], { skip: 't' }); box('plaster', q[0], yl, q[1], q[2], top, q[3], { skip: 'b' }); box('stone', q[0] - (q[0] === XL ? 0 : 0.02), top, q[1] - 0.02, q[2] + 0.02, top + 0.04, q[3] + 0.02); solid(q[0], 0, q[1], q[2], top, q[3]); }
     // store under the stair: front wall with a double door, drawn open inwards
@@ -327,7 +341,7 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
     // bins between the stair and the street wall, behind a low slatted door
     for (const z of [13.0, 13.7]) { const x = (XE + 20.55) / 2; box('joinery', x - 0.36, 0.1, z - 0.28, x + 0.36, 0.98, z + 0.28); box('black', x - 0.38, 0.98, z - 0.3, x + 0.38, 1.04, z + 0.3); for (const s of [-0.24, 0.24]) B.geo('black', new THREE_REF.CylinderGeometry(0.1, 0.1, 0.06, 14), B.T(x - 0.3, 0.14, z + s, 0, Math.PI / 2)); B.items.push({ name: 'Bin', x, y: F0, z, a: 0, w: 0.72, d: 0.56 }); solid(x - 0.36, 0, z - 0.28, x + 0.36, 1.04, z + 0.28); }
     for (const y of [0.1, 1.12]) box('black', XE + 0.02, y, Z0 + 0.02, 20.55, y + 0.04, Z0 + 0.06); for (let y = 0.17; y < 1.08; y += 0.115) box('slat', XE + 0.02, y, Z0 + 0.03, 20.55, y + 0.095, Z0 + 0.05, { grain: 'x', cell: 0.5 }); solid(XE, 0, Z0, 20.57, 1.16, Z0 + 0.08);
-    plan[0].walls.push([XF, ZM, XL, ZM + S], [XB, Z0, XE, Z0 + S], [XE - S, Z0, XE, Z1]); plan[1].walls.push([X0, ZM, XL, ZM + S], [XB, Z0, XE, Z0 + S], [XE - S, Z0, XE, Z1], [X0, Z1 - S, XD, Z1]); plan[0].stairU = plan[1].stairU = PLAN.stairU;
+    plan[0].walls.push([XF, ZM, XL, ZM + S], [XB, Z0, XE, Z0 + S], [XE - S, Z0, XE, Z1]); plan[1].walls.push([X0, ZM, XL, ZM + S], [XB, Z0, XE, Z0 + S], [XE - S, Z0, XE, Z1], [XU, Z1, DE, Z1 + S]); plan[0].stairU = plan[1].stairU = PLAN.stairU;
   }
   return { plan, rooms, floors, lamps };
 }

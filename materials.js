@@ -43,6 +43,8 @@ function buildMaterials(THREE, ctx) {
   out.shade = new THREE.MeshBasicMaterial({ color: new THREE.Color(.6, .5, .38), side: THREE.DoubleSide }); out.flame = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.15, .22), transparent: true, opacity: .62, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }); out.bulb = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 1.1) });
   out.glass = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .03, metalness: 0, transparent: true, opacity: .07, depthWrite: false, envMapIntensity: .8 }); out.carglass = new THREE.MeshStandardMaterial({ color: 0x0a0c0e, roughness: .1, envMapIntensity: .3, side: THREE.DoubleSide });
 
+  flat('frosted', { color: new THREE.Color(.8, .86, .85), roughness: .55, transparent: true, opacity: .94, side: THREE.FrontSide }); // lets light through, but only hints at what stands behind it
+
   for (const k in out) if (out[k].isMaterial) out[k].shadowSide = THREE.DoubleSide; // thin joints stay light-tight
 
   // pictures, painted here

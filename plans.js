@@ -3,7 +3,7 @@ const UNIT = { A: { fill: '#dfe9ea' }, B: { fill: '#f3e0cf' }, S: { fill: '#fffd
 /* Label position, text (| = new line) and optional size for every room */
 const LABEL = {
   'S0Living hall': [10.5, 12.9, 'Shared|living hall', .37], 'S0Guest toilet': [11.75, 7.12, 'WC', .2], 'S0Garage': [17.6, 18.4, 'Garage', .4],
-  'S1Roof terrace': [12.4, 9.65, 'Roof terrace', .4],
+  'S1Roof terrace': [12.4, 9.65, 'Roof terrace', .4], 'S1Gym deck': [16.75, 17.95, 'Gym deck', .34],
   'B0Lobby and stairs': [8.07, 14.95, 'B', .24], 'B0Garden bedroom': [5.0, 15.6, 'Bedroom', .4], 'B0Garden bathroom': [5.3, 18.85, 'Bathroom', .26], 'B1Landing': [8.07, 19.58, 'Stairs', .22], 'B1Sea bedroom': [5.2, 17.35, 'Bedroom'], 'B1Sea bathroom': [5.4, 15.65, 'Bathroom', .26],
   'B1Street bedroom': [13.3, 17.35, 'Bedroom'], 'B1Hallway': [9.75, 18.9, 'Hallway', .32], 'B1Street bathroom': [12.95, 15.65, 'Bathroom', .26],
   'A0Small living kitchen': [9.45, 5.5, 'Living kitchen', .34], 'A0Entrance': [11.55, 5.55, 'Entrance A', .26], 'A1Landing': [8.3, 4.78, 'Landing', .27], 'A1Sea bedroom': [4.65, 4.75, 'Bedroom'], 'A1Bathroom': [8.45, 6.6, 'Bathroom', .26], 'A1Palm bedroom': [11.25, 5.0, 'Bedroom']
@@ -38,10 +38,10 @@ function planSVG(S, lv, big) {
     L.forEach((s, i) => o.push(tx(at[0], at[1] + (i - (L.length - 1) / 2) * z * 1.15 + z * .35, s, z, `font-weight="${i === L.length - 1 ? 400 : 600}" paint-order="stroke" stroke="${r.out ? '#e3d8c3' : UNIT[r.unit].fill}" stroke-width=".12" pointer-events="none"`))); }
   if (big && lv) o.push(tx(9.25, 20.85, '12.0 m', .36), tx(0, 0, '17.3 m', .36, 'transform="translate(15.9 11) rotate(90)"'));
   if (!big) o.push('<path id="me" d="M0 -.62L.42 .42L0 .2L-.42 .42Z" fill="#9b4a2c" stroke="#fff" stroke-width=".08" pointer-events="none"/>');
-  if (P.stairU) { const { x0, xf, xl, xe, z0, zm, z1, nu, nl, g } = P.stairU, xb = xl - nl * g, st = 'stroke="#23201b" stroke-width=".05"', T = (n, za, zb) => [...Array(n + 1)].map((_, k) => `M${f(xl - k * g)} ${za}V${zb}`).join(''), ln = d => `<path d="${d}" fill="none" stroke="#8a7f6c" stroke-width=".03"/>`; // outside stair
-    if (lv) o.push(rc([15.25, 14.2, 20.75, 20.3], `fill="#ece6da" ${st}`), ln('M15.25 17.25H17.7L20.75 14.2M17.7 17.25L20.75 20.3')); o.push(rc([xb, z0, xl, zm], 'fill="#efe8da"'), rc([xl, z0, xe, z1], `fill="${lv ? '#efe8da' : '#fffdf8'}"`), rc([lv ? x0 : xf, zm, xl, z1], `fill="${lv ? '#efe8da' : '#fffdf8'}"`), ln(T(nl, z0, zm) + (lv ? T(nu, zm, z1) : '') + `M${xb + .1} ${(z0 + zm) / 2 + .05}H${lv ? xl + .45 : xl - .1}` + (lv ? `V${(zm + z1) / 2}H${x0 + .1}m.2 -.15l-.2 .15l.2 .15` : 'm-.2 -.15l.2 .15l-.2 .15')));
+  if (P.stairU) { const { x0, xu, xf, xl, xe, z0, zm, z1, nu, nl, g } = P.stairU, xb = xl - nl * g, st = 'stroke="#23201b" stroke-width=".05"', T = (n, za, zb) => [...Array(n + 1)].map((_, k) => `M${f(xl - k * g)} ${za}V${zb}`).join(''), ln = d => `<path d="${d}" fill="none" stroke="#8a7f6c" stroke-width=".03"/>`; // outside stair
+    if (lv) o.push(ln('M15.25 14.58H16.119M15.25 14.86H16.119V14.3')); o.push(rc([xb, z0, xl, zm], 'fill="#efe8da"'), rc([xl, z0, xe, z1], `fill="${lv ? '#efe8da' : '#fffdf8'}"`), rc([lv ? x0 : xf, zm, xl, z1], `fill="${lv ? '#efe8da' : '#fffdf8'}"`), ln(T(nl, z0, zm) + (lv ? T(nu, zm, z1) : '') + `M${xb + .1} ${(z0 + zm) / 2 + .05}H${lv ? xl + .45 : xl - .1}` + (lv ? `V${(zm + z1) / 2}H${x0 + .1}m.2 -.15l-.2 .15l.2 .15` : 'm-.2 -.15l.2 .15l-.2 .15')));
     for (const w of P.walls.filter(w => w[0] >= x0 && w[2] <= xe && w[1] >= z0 && w[3] <= z1)) o.push(rc(w, 'fill="#23201b"'));
-    if (big) o.push(tx(18.3, z0 - .15, 'Outside stair', .3), lv ? tx(17, 18.9, 'Garage roof', .36) : tx(17.7, 13.85, 'Store', .32)); }
+    if (big) o.push(tx(18.3, z0 - .15, 'Outside stair', .3), lv ? tx(19.5, 19.0, 'Sauna', .34) + tx(17.51, 19.55, 'Shower', .22) : tx(17.7, 13.85, 'Store', .32)); }
   if (big) o.push(lv ? '' : '<path d="M2.5 7.96V14.24" fill="none" stroke="#6c6355" stroke-width=".04" stroke-dasharray=".2 .12"/>');
   if (site) o.push(tx(17.75, 3.45, 'Parking A', .36), tx(5.3, .69, 'Braai', .36), tx(17.45, .86, 'Bin A', .26)); if (lv && big) o.push(tx(6.4, 11.82, 'Fire', .34), tx(7.0, 8.48, 'Braai', .34), tx(10.31, 8.47, 'Sink', .3));
   if (site) o.push('<path d="M20.1 21.9v-1.2m-.25 .4l.25 -.4l.25 .4" fill="none" stroke="#23201b" stroke-width=".06"/>', tx(19.6, 21.7, 'N', .5));
