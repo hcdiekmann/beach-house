@@ -2,7 +2,7 @@
 const UNIT = { A: { fill: '#dfe9ea' }, B: { fill: '#f3e0cf' }, S: { fill: '#fffdf8' } }; // floor colours on the plans
 /* Label position, text (| = new line) and optional size for every room */
 const LABEL = {
-  'S0Living hall': [10.5, 12.9, 'Shared|living hall', .37], 'S0Guest toilet': [11.75, 7.12, 'WC', .2], 'S0Garage': [17.6, 18.4, 'Garage', .4],
+  'S0Living hall': [10.5, 12.9, 'Shared|living hall', .37], 'S0Guest toilet': [11.75, 7.12, 'WC', .2], 'S0Garage': [14.4, 15.95, 'Garage', .34], 'S0Pantry': [9.92, 15.75, 'Pantry', .26], 'S0Utility room': [12.2, 16.0, 'Utility', .24],
   'S1Roof terrace': [12.4, 9.65, 'Roof terrace', .4], 'S1Gym deck': [16.75, 17.95, 'Gym deck', .34],
   'B0Lobby and stairs': [8.07, 14.95, 'B', .24], 'B0Garden bedroom': [5.0, 15.6, 'Bedroom', .4], 'B0Garden bathroom': [5.3, 18.85, 'Bathroom', .26], 'B1Landing': [8.07, 19.58, 'Stairs', .22], 'B1Sea bedroom': [5.2, 17.35, 'Bedroom'], 'B1Sea bathroom': [5.4, 15.65, 'Bathroom', .26],
   'B1Street bedroom': [13.3, 17.35, 'Bedroom'], 'B1Hallway': [9.75, 18.9, 'Hallway', .32], 'B1Street bathroom': [12.95, 15.65, 'Bathroom', .26],
@@ -25,7 +25,7 @@ function planSVG(S, lv, big) {
   const g = []; // furniture
   for (const t of S.items) if (Math.abs(t.y - F) < 0.5 && (site || t.x < 15.5 || t.z > 12.2)) g.push(`<rect x="${f(-t.w / 2)}" y="${f(-t.d / 2)}" width="${f(t.w)}" height="${f(t.d)}" rx="${t.name === 'Round table' ? t.w / 2 : .05}" transform="translate(${f(t.x)} ${f(t.z)}) rotate(${f(-t.a * 180 / Math.PI)})"/>`);
   o.push(`<g fill="${big ? '#f3eee4' : '#efe8da'}" stroke="#b3a68f" stroke-width=".025" pointer-events="none">${g.join('')}</g>`);
-  if (!lv) o.push(tx(9.34, 7.5, 'W', .26), tx(5.6, 8.38, 'Fireplace', .26), tx(8.43, 17.42, 'W', .26), tx(8.43, 18.05, 'D', .26), tx(0, 0, 'Storage', .26, 'transform="translate(8.26 19.17) rotate(-90)"')); if (site) o.push('<circle cx="15.36" cy="11.3" r=".09" fill="#9b4a2c"/>');
+  if (!lv) o.push(tx(9.34, 7.5, 'W', .26), tx(5.6, 8.38, 'Fireplace', .26), tx(8.13, 3.86, 'Geyser', .19), tx(8.43, 17.42, 'W', .26), tx(8.43, 18.05, 'D', .26), tx(0, 0, 'Storage', .26, 'transform="translate(8.26 19.17) rotate(-90)"')); if (site) o.push('<circle cx="15.36" cy="11.3" r=".09" fill="#9b4a2c"/>');
   { const A = PLAN.stairA, Q = PLAN.stairB, line = d => o.push(`<path d="${d}" fill="none" stroke="#8a7f6c" stroke-width=".03" pointer-events="none"/>`), za = (A.z0 + A.z1) / 2, xb = (Q.x0 + Q.x1) / 2;
     for (let i = 0; i < A.n; i++) { const x = A.x1 - i * .25; if (!lv || x <= A.well) line(`M${f(x)} ${A.z0}V${A.z1}`); } for (let i = 0; i < Q.n; i++) line(`M${Q.x0} ${f(Q.z0 + i * .25)}H${Q.x1}`);
     line(`M${lv ? A.well - .2 : A.x1 - .2} ${f(za)}H${A.x0 + .2}m.2 -.15l-.2 .15l.2 .15`); line(`M${f(xb)} ${Q.z0 + .2}V${Q.z1 - .2}m-.15 -.2l.15 .2l.15 -.2`); }

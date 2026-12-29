@@ -9,8 +9,8 @@ function buildHouse(B) {
   const { F0, F1, C0, C1, HC, RT } = PLAN, { box, cbox, quad, beam, cyl, solid } = B;
   const wires = (x0, z0, x1, z1, y, h) => { for (let t = 0.09; t < h - 0.05; t += 0.09) box('steel', x0 - (x0 === x1 ? 0.003 : 0), y + t, z0 - (z0 === z1 ? 0.003 : 0), x1 + (x0 === x1 ? 0.003 : 0), y + t + 0.006, z1 + (z0 === z1 ? 0.003 : 0), { cell: 0.6 }); }; // stainless wires of a railing, 9 cm apart
   const br = {
-x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.5, 10.7, 10.95, 11.1, 11.15, 11.25, 11.3, 12.7, 13, 14.95, 15.25, 20.45, 20.75],
-    z: [3, 3.3, 4.25, 4.4, 5.3, 5.45, 6.4, 6.5, 7.7, 8.0, 13.1, 14.2, 14.5, 16.15, 16.3, 18.2, 18.35, 20, 20.3], y: [F0, C0, F1, RT, C1]
+x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.5, 10.7, 10.95, 11.1, 11.15, 11.25, 11.3, 11.4, 12.7, 12.9, 13, 13.05, 14.95, 15.25, 20.45, 20.75],
+    z: [3, 3.3, 4.25, 4.4, 5.3, 5.45, 6.4, 6.5, 7.7, 8.0, 13.1, 14.2, 14.5, 16.15, 16.3, 16.88, 17, 18.2, 18.35, 20, 20.3], y: [F0, C0, F1, RT, C1]
   };
   const plan = [{ walls: [], opens: [] }, { walls: [], opens: [] }], lamps = [], rooms = [], floors = [];
 
@@ -109,9 +109,10 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
   wall('x', 14.2, 14.5, 3.55, 14.95, 0, F1, 0, [{ a: 7.55, w: 1.05, h: 2.5, t: 'open' }, D(9.2, 0, 1, 0.75)]);
   wall('z', 14.95, 15.25, 14.2, 20.3, 0, F1, 0, [{ a: 14.5, w: 5.5, h: 2.35, t: 'open' }]); // a steel beam over the full width carries the upstairs street wall
   const GP = 2.7; // top of the garage extension's walls and its ceiling, 15 cm lower than under the wing
-  wall('x', 14.2, 14.5, 15.2, 20.45, 0, GP, 0, [D(15.35, 0, 1, 0.85)]); wall('x', 20.0, 20.3, 15.25, 20.45, 0, GP, 0, []); wall('z', 20.45, 20.75, 14.2, 20.3, 0, GP, 0, [{ a: 14.8, w: 4.9, sill: -0.1, h: 2.5, t: 'garage' }]); // garage extension to the street
+  wall('x', 14.2, 14.5, 15.2, 20.45, 0, GP, 0, [D(15.35, 0, -1, 0.85)]); wall('x', 20.0, 20.3, 15.25, 20.45, 0, GP, 0, []); wall('z', 20.45, 20.75, 14.2, 20.3, 0, GP, 0, [{ a: 14.8, w: 4.9, sill: -0.1, h: 2.5, t: 'garage' }]); // garage extension to the street
   wall('x', 20.0, 20.3, 3.55, 14.95, 0, F1, 0, []); // south wall on the erf border: solid, no openings
   wall('z', 7.4, 7.55, 14.5, 20.0, 0, C0, 0, [D(14.56, 0, -1, 0.8)]);
+  wall('x', 16.88, 17.0, 8.75, 13.05, 0, C0, 0, [D(9.15, 1, -1, 0.85)]); wall('z', 12.9, 13.05, 14.5, 16.88, 0, C0, 0, [D(15.95, 1, 1, 0.85)]); wall('z', 11.3, 11.4, 14.5, 16.88, 0, C0, 0, []); // pantry in the corner of the garage beside the kitchen, and a utility room behind it, entered from the garage
   // niches from the garage into the space under unit B's stair: low cubby, washing machine and dryer (its top steps up with the stair), tall storage
   const nicheTop = i => i * (F1 - F0) / PLAN.stairB.n - 0.06; // clear height under step i
   wall('z', 8.6, 8.75, 14.5, 20.0, 0, C0, 0, [[16.18, 16.88, 0.48], [17.0, 17.15, nicheTop(6)], ...[7, 8, 9, 10].map(i => [15.4 + i * 0.25, 15.65 + i * 0.25, nicheTop(i)]), [18.15, 18.3, nicheTop(11)], [18.42, 19.92, 2.0]].map(([a, b, h]) => ({ a, w: b - a, h, t: 'open' })));
@@ -157,9 +158,11 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
   const H0 = 8.0, H1 = 14.2;
   room('S', 0, 'Living hall', [[3.55, H0, 14.95, H1]], 'floor', null, [13.7, 12.75], 287, 'Kitchen, dining and living around the fireplace, open to the sea');
   room('S', 0, 'Guest toilet', [[11.25, 6.5, 12.7, 7.7]], 'tile', null, [11.65, 7.3], 75, 'Behind the side wall of the hall, with its own window');
-  room('S', 0, 'Garage', [[8.75, 14.5, 19.5, 20.0]], 'screed', 'plaster', [9.72, 15.55], 142, 'Room for four cars in two rows, with washer, dryer and storage under the stair');
-  { const R = rooms[rooms.length - 1]; R.rects.push([19.5, 14.5, 20.45, 20.0]); R.area = 11.7 * 5.5; quad('screed', [19.5, F0, 20.0], [20.4, 0.05, 20.0], [20.4, 0.05, 14.5], [19.5, F0, 14.5], { cell: 0.2 }); quad('screed', [20.4, 0.055, 20.0], [20.88, 0.05, 20.0], [20.88, 0.05, 14.5], [20.4, 0.055, 14.5], { cell: 0.2 }); // the last metre slopes down to the street
+  room('S', 0, 'Garage', [[13.05, 14.5, 19.5, 20.0], [8.75, 17.0, 13.05, 20.0]], 'screed', 'plaster', [14.3, 15.7], 118, 'Room for a large pickup and two smaller SUVs, with washer, dryer and storage under the stair');
+  { const R = rooms[rooms.length - 1]; R.rects.push([19.5, 14.5, 20.45, 20.0]); R.area = 11.7 * 5.5 - 4.3 * 2.5; quad('screed', [19.5, F0, 20.0], [20.4, 0.05, 20.0], [20.4, 0.05, 14.5], [19.5, F0, 14.5], { cell: 0.2 }); quad('screed', [20.4, 0.055, 20.0], [20.88, 0.05, 20.0], [20.88, 0.05, 14.5], [20.4, 0.055, 14.5], { cell: 0.2 }); // the last metre slopes down to the street
     floors.push({ r: [14.95, 14.2, 19.5, 20.3], y: F0 }, { r: [19.5, 14.5, 20.88, 20.0], ramp: x => Math.max(0.05, F0 - (x - 19.5) / 0.9 * 0.1) }); quad('screed', [15.35, F0, 14.5], [16.2, F0, 14.5], [16.2, F0, 14.2], [15.35, F0, 14.2], { cell: 0.2 }); }
+  room('S', 0, 'Pantry', [[8.75, 14.5, 11.3, 16.88]], 'tile', 'plaster', [9.55, 16.0], 62, 'Between kitchen and garage, with a second fridge, worktop and shelves');
+  room('S', 0, 'Utility room', [[11.4, 14.5, 12.9, 16.88]], 'screed', 'plaster', [12.6, 16.55], 318, 'Main switchboard, internet, and hot water for unit B and the kitchen');
   room('B', 0, 'Lobby and stairs', [[7.55, 14.5, 8.6, 15.4]], 'floor', null, [8.07, 14.95], 180, 'Open to the living hall');
   room('B', 0, 'Garden bedroom', [[3.55, 14.5, 7.4, 18.2]], 'floor', 'boards', [6.9, 15.1], 238, 'Steps out to the beach terrace');
   room('B', 0, 'Garden bathroom', [[3.55, 18.35, 7.4, 20.0]], 'tile', 'plaster', [5.35, 18.75], 115, 'En suite, with a window to the sea');
@@ -178,7 +181,7 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
   rooms.push({ unit: 'S', lv: 1, out: 1, y: RT, name: 'Roof terrace', rects: [[3.35, H0, 15.13, H1]], area: 11.78 * 6.2, at: [12.9, 9.4], yaw: 248, note: 'Firepit, braai and sea view, reached by the outside stair or from the upstairs hallway of unit B' });
   quad('boards', [7.69, C1, 3.29], [10.96, C1, 3.29], [10.96, C1, 4.26], [7.69, C1, 4.26]); quad('boards', [7.54, C1, 14.488], [8.738, C1, 14.488], [8.738, C1, 20.012], [7.54, C1, 20.012]); // over the stairwells
   // door thresholds and wall openings through the floor finish
-  for (const [m, y, x0, z0, x1, z1] of [['floor', F0, 3.25, 4.1, 3.55, 6.7], ['floor', F0, 10.3, 7.7, 11.1, 8.0], ['tile', F0, 11.3, 7.7, 12.0, 8.0], ['floor', F0, 12.7, 5.15, 13.0, 6.3], ['floor', F0, 6.0, 3.0, 7.5, 3.3], ['floor', F0, 3.25, 9.3, 3.55, 14.0], ['floor', F0, 14.95, 8.2, 15.25, 9.65], ['floor', F0, 3.25, 14.9, 3.55, 17.2], ['floor', F0, 7.55, 14.2, 8.6, 14.5], ['screed', F0, 9.2, 14.2, 9.95, 14.5], ['floor', F0, 7.4, 14.56, 7.55, 15.36], ['tile', F0, 4.95, 18.2, 5.75, 18.35],
+  for (const [m, y, x0, z0, x1, z1] of [['floor', F0, 3.25, 4.1, 3.55, 6.7], ['floor', F0, 10.3, 7.7, 11.1, 8.0], ['tile', F0, 11.3, 7.7, 12.0, 8.0], ['floor', F0, 12.7, 5.15, 13.0, 6.3], ['floor', F0, 6.0, 3.0, 7.5, 3.3], ['floor', F0, 3.25, 9.3, 3.55, 14.0], ['floor', F0, 14.95, 8.2, 15.25, 9.65], ['floor', F0, 3.25, 14.9, 3.55, 17.2], ['floor', F0, 7.55, 14.2, 8.6, 14.5], ['tile', F0, 9.2, 14.2, 9.95, 14.5], ['tile', F0, 9.15, 16.88, 10.0, 17.0], ['screed', F0, 12.9, 15.95, 13.05, 16.8], ['floor', F0, 7.4, 14.56, 7.55, 15.36], ['tile', F0, 4.95, 18.2, 5.75, 18.35],
     ['oak', F1, 3.25, 4.75, 3.55, 6.95], ['oak', F1, 6.6, 4.42, 6.75, 5.27], ['tile', F1, 8.3, 5.3, 9.1, 5.45], ['oak', F1, 9.35, 4.42, 9.5, 5.27], ['oak', F1, 3.25, 17.0, 3.55, 19.4], ['oak', F1, 7.4, 19.18, 7.55, 19.96], ['oak', F1, 8.6, 19.15, 8.75, 20.0], ['tile', F1, 6.5, 16.15, 7.3, 16.3], ['tile', F1, 10.95, 15.25, 11.1, 16.05], ['oak', F1, 10.95, 19.18, 11.1, 19.96], ['oak', RT, 9.0, 14.2, 10.9, 14.5]])
     quad(m, [x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], { cell: 0.2 });
   box('oak', 8.75, F1, 14.5, 10.95, F1 + 0.15, 15.2, { grain: 'x' }); box('oak', 8.75, F1 + 0.15, 14.5, 10.95, F1 + 0.3, 14.85, { grain: 'x' }); floors.push({ r: [8.75, 14.5, 10.95, 15.2], y: F1 + 0.15 }, { r: [8.75, 14.5, 10.95, 14.85], y: F1 + 0.3 }, { r: [9.0, 14.2, 10.9, 14.5], y: RT }); // two steps, then the sill of the terrace door
@@ -191,8 +194,8 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
     const S = PLAN.stairA, rise = (F1 - F0) / S.n, go = 0.25, e = S.z1;
     for (let i = 0; i < S.n - 1; i++) { const x1 = S.x1 - i * go, x0 = x1 - go, y = F0 + (i + 1) * rise; box('oak', x0, y - 0.045, S.z0, x1 + 0.025, y, e, { grain: 'z' }); box('plaster', x0 - 0.004, Math.max(F0, y - rise - 0.06), S.z0, x1, y - 0.045, e); }
     box('plaster', S.x0, F1 - rise, S.z0, S.x0 + 0.02, F1 - 0.004, e); box('plaster', 7.6, F0, S.z0, S.x0, C0, e + 0.002);
-    const line = x => F0 + (S.x1 - x) / go * rise - 0.02; const a = 7.78, b = 8.48, t = F0 + 1.72, side = (x0, x1, y0) => quad('plaster', [x0, y0, e + 0.004], [x1, y0, e + 0.004], [x1, line(x1), e + 0.004], [x0, line(x0), e + 0.004]); side(7.6, a, F0); side(a, b, t); side(b, S.x1 - 0.1, F0); // a..b = storage cupboard
-    box('plaster', a - 0.08, F0, S.z0, a, t, e); box('plaster', a - 0.08, 0.05, S.z0, b + 0.03, F0 + 0.004, e + 0.01); box('plaster', a, F0, S.z0, b, t, S.z0 + 0.03); box('plaster', b, F0, S.z0, b + 0.03, t, e); box('plaster', a, t, S.z0, b, t + 0.03, e); box('joinery', a, F0 + 1.05, S.z0, b, F0 + 1.08, e - 0.08);
+    const line = x => F0 + (S.x1 - x) / go * rise - 0.02; const a = 7.78, b = 8.48, t = F0 + 1.72, side = (x0, x1, y0) => quad('plaster', [x0, y0, e + 0.004], [x1, y0, e + 0.004], [x1, line(x1), e + 0.004], [x0, line(x0), e + 0.004]); side(7.6, a, F0); side(a, b, t); side(b, S.x1 - 0.1, F0); // a..b = cupboard with unit A's geyser
+    box('plaster', a - 0.08, F0, S.z0, a, t, e); box('plaster', a - 0.08, 0.05, S.z0, b + 0.03, F0 + 0.004, e + 0.01); box('plaster', a, F0, S.z0, b, t, S.z0 + 0.03); box('plaster', b, F0, S.z0, b + 0.03, t, e); box('plaster', a, t, S.z0, b, t + 0.03, e); cyl('white', 8.13, F0 + 0.12, 3.64, 0.27, 0.27, 1.3, 28); box('zinc', 7.83, F0 + 0.04, 3.35, 8.43, F0 + 0.1, 3.95); // unit A's geyser on a drip tray, 150 l
     box('joinery', a - 0.015, F0 + 0.02, e + 0.006, b + 0.015, t + 0.015, e + 0.028, { grain: 'y' }); cbox('black', b - 0.06, F0 + 0.95, e + 0.035, 0.015, 0.16, 0.02); // its door, closed
     solid(7.6, F0, e - 0.1, S.x1, 2.35, e); plan[0].walls.push([7.6, e - 0.1, a, e], [b, e - 0.1, S.x1 - 0.35, e]);
     const zr = e - 0.08; for (let i = 0; i < S.n - 1; i++) for (const k of [0.045, 0.128, 0.211]) { const x = S.x1 - i * go - k, y = F0 + (i + 1) * rise, t = Math.min(y + 0.94 + k * rise / go, C0 + 0.02); if (y < C0 - 0.1) cyl('black', x, y, zr, 0.008, 0.008, t - y, 6); } // bars on every step, up to the handrail or the edge of the upper floor
