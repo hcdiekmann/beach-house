@@ -140,12 +140,12 @@ function buildContext(THREE, renderer) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
     const crown = new THREE.Mesh(g, frondM); crown.customDepthMaterial = frondDepth; add(crown);
   }
-  { const [p, q] = EST.palms; palm(p.x, p.z, p.trunk, p.crown, 100, [[14.3, -1.2, 16.1, 6, 2.3]]); palm(q.x, q.z, q.trunk, q.crown, 100, [[12, 13.5, 16, 20.5, 7.3], [12, 7.7, 15.4, 14.5, 5.6]]); } // the two street palms stay; the second is kept clear of unit B's roof and of heads on the roof terrace
+  { const [p, q] = EST.palms; palm(p.x, p.z, p.trunk, p.crown, 100, [[14.8, -1.2, 16.6, 6, 2.3], [14.9, 1.5, 21.2, 4.9, 2.4]]); palm(q.x, q.z, q.trunk, q.crown, 100, [[12, 13.5, 16, 20.5, 7.3], [12, 7.7, 15.4, 14.5, 5.6], [15.2, 12.2, 17.5, 14.4, 5.7], [17.5, 9.5, 20.6, 14.4, 4.7]]); } // the two street palms stay; the second is kept clear of unit B's roof and of heads on the roof terrace
   for (let z = -150; z <= 190; z += 9.5) { palm(40 + rnd() * 3, z, 6.5 + rnd() * 1.5, 4.6, 44); palm(53 + rnd() * 4, z + 4.5, 7 + rnd() * 2, 4.6, 44); } // promenade palms across the street
   // ---------- surroundings (approximate) ----------
   scene.fog = new THREE.FogExp2(lin(0xbccad3), 0.0014);
-  flat(-6, -700, 23.3, 700, -0.03, sand); flat(23.3, -700, 31.5, 700, -0.03, road); flat(31.5, -700, 96, 700, -0.03, parkLawn); flat(96, -700, 900, 700, -0.03, sand);
-  flat(20.55, -32, 23.3, 62, -0.01, paver);
+  flat(-6, -700, 23.8, 700, -0.03, sand); flat(23.8, -700, 32, 700, -0.03, road); flat(32, -700, 96, 700, -0.03, parkLawn); flat(96, -700, 900, 700, -0.03, sand);
+  flat(21.05, -32, 23.8, 62, -0.01, paver);
   const slope = (lv + 0.27) / 76, yb = -0.03 - 80 * slope, xw = -6 - (lv - 0.03) / slope; // xw = waterline
   face([[-86, yb, 700], [-6, -0.03, 700], [-6, -0.03, -700], [-86, yb, -700]], sand, false);
   {
@@ -170,9 +170,9 @@ function buildContext(THREE, renderer) {
   }
   // neighbours: blocks in roughly the right place, not surveyed
   const n0 = -EST.lane, s0 = 20.3 + EST.lane;
-  rect(1.5, n0 - 12, 17.5, n0 - 0.1, 0, 3.1, plaster(0xd8d0bc)); rect(1.3, n0 - 12.2, 17.7, n0 + 0.1, 3.1, 0.12, plaster(0xa9a59b));
-  rect(0.8, s0, 19.6, s0 + 14, 0, 3.2, plaster(0x363c42)); rect(3.5, s0 + 0.6, 19.6, s0 + 13, 3.2, 3.1, plaster(0xe4e2dc)); rect(3.2, s0 + 0.3, 19.9, s0 + 13.3, 6.3, 0.2, plaster(0xf0efea));
-  for (const [x0, z0, x1, z1, y, h] of [[0.75, s0 + 2, 0.8, s0 + 12, 0.4, 2.3], [3.45, s0 + 2.5, 3.5, s0 + 11, 3.7, 2.2], [8, s0 + 0.55, 12, s0 + 0.6, 3.9, 1.6], [14, s0 + 0.55, 17, s0 + 0.6, 4.3, 0.8]]) rect(x0, z0, x1, z1, y, h, glass);
+  rect(2, n0 - 12, 18, n0 - 0.1, 0, 3.1, plaster(0xd8d0bc)); rect(1.8, n0 - 12.2, 18.2, n0 + 0.1, 3.1, 0.12, plaster(0xa9a59b));
+  rect(1.3, s0, 20.1, s0 + 14, 0, 3.2, plaster(0x363c42)); rect(4, s0 + 0.6, 20.1, s0 + 13, 3.2, 3.1, plaster(0xe4e2dc)); rect(3.7, s0 + 0.3, 20.4, s0 + 13.3, 6.3, 0.2, plaster(0xf0efea));
+  for (const [x0, z0, x1, z1, y, h] of [[1.25, s0 + 2, 1.3, s0 + 12, 0.4, 2.3], [3.95, s0 + 2.5, 4, s0 + 11, 3.7, 2.2], [8.5, s0 + 0.55, 12.5, s0 + 0.6, 3.9, 1.6], [14.5, s0 + 0.55, 17.5, s0 + 0.6, 4.3, 0.8]]) rect(x0, z0, x1, z1, y, h, glass);
   // town behind the promenade
   for (let i = 0; i < 22; i++) { // two loose rows
     const row = i % 2, z = -260 + i * 24 + rnd() * 8, h = 6 + Math.floor(rnd() * 2) * 3, len = 26 + rnd() * 12, m = pbr(blockT, [3.4, 3], { color: lin([0xbfb49c, 0xb3a792, 0xc4bfb2, 0xb39f8b][i % 4]) });
