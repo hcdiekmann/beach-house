@@ -120,10 +120,10 @@ function buildGarden(B, H, I) {
   place('Roof table', 12.1, Y, 11.4, 0, [2.4, 0.95, 0.75], () => { cbox('beam', 0, .7, 0, 2.4, .05, .95, { grain: 'x' }); for (const x of [-1.05, 1.05]) for (const z of [-.36, .36]) cbox('beam', x, 0, z, .08, .7, .08, { grain: 'y' }); I.pot('clay', 0, .75, 0, .15, .12); I.blades('leaf', 0, .85, 0, 18, .2, 1.3, .014, .4); });
   for (const x of [11.2, 11.8, 12.4, 13.0]) { place('Outdoor chair', x, Y, 10.72, 0, [0.45, 0.45, 0.8], () => I.chair('jute')); place('Outdoor chair', x, Y, 12.08, 180, [0.45, 0.45, 0.8], () => I.chair('jute')); }
   I.olive(14.6, Y, 8.4, 2.0); solid(14.35, Y, 8.15, 14.85, Y + 1.2, 8.65);
-  // outdoor kitchen in one line along unit A's wall: the braai beside the chimney of the hall's fireplace, then worktop and sink unit
+  // outdoor kitchen in one line along unit A's wall: the braai beside the chimney of the hall's fireplace, then the sink and a long worktop
   const doors = L => { for (const x of L) { cbox('slat', x, .08, .36, .7, .6, .02, { grain: 'x' }); cbox('black', x, .58, .375, .3, .015, .02); } };
-  place('Roof worktop', 8.68, Y, 8.36, 0, [1.16, 0.72, 0.9], () => { cbox('plaster', 0, 0, 0, 1.16, .74, .72); cbox('stone', 0, .74, .01, 1.18, .08, .74); doors([0]); cbox('darkwood', -.3, .82, .05, .5, .03, .3, { grain: 'x' }); });
-  place('Roof sink worktop', 10.31, Y, 8.36, 0, [2.1, 0.72, 0.9], () => { cbox('plaster', 0, 0, 0, 2.1, .74, .72); cbox('stone', 0, .74, .01, 2.12, .08, .74); doors([-.7, 0, .7]); cbox('steel', .36, .815, 0, .5, .012, .38); cyl('brass', .36, .82, -.25, .013, .013, .28, 8); beam('brass', [.36, 1.1, -.25], [.36, 1.1, -.06], .02, .02); });
+  place('Roof sink', 8.68, Y, 8.36, 0, [1.16, 0.72, 0.9], () => { cbox('plaster', 0, 0, 0, 1.16, .74, .72); cbox('stone', 0, .74, .01, 1.18, .08, .74); doors([0]); cbox('steel', 0, .815, 0, .5, .012, .38); cyl('brass', 0, .82, -.25, .013, .013, .28, 8); beam('brass', [0, 1.1, -.25], [0, 1.1, -.06], .02, .02); }); // sink in the middle of the outdoor kitchen, close to the washbasin on the other side of the wall
+  place('Roof long worktop', 10.31, Y, 8.36, 0, [2.1, 0.72, 0.9], () => { cbox('plaster', 0, 0, 0, 2.1, .74, .72); cbox('stone', 0, .74, .01, 2.12, .08, .74); doors([-.7, 0, .7]); cbox('darkwood', -.55, .82, .05, .5, .03, .3, { grain: 'x' }); });
   for (const [x, z, s] of [[9.0, 8.0, 1], [12.75, 8.0, 1], [11.2, 14.2, -1], [13.0, 14.2, -1]]) { cyl('black', x, Y + 1.55, z + s * 0.06, 0.05, 0.05, 0.2, 14); cyl('bulb', x, Y + 1.545, z + s * 0.06, 0.04, 0.04, 0.005, 12); lamps.push({ p: [x, Y + 1.4, z + s * 0.15], c: [0.42, 0.3, 0.17] }); }
   // ---------- gym deck on the garage: rubber floor with rack, rower and dumbbells, sauna and shower along the neighbour's screen ----------
   {

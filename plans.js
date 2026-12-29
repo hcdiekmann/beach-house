@@ -43,7 +43,7 @@ function planSVG(S, lv, big) {
     for (const w of P.walls.filter(w => w[0] >= x0 && w[2] <= xe && w[1] >= z0 && w[3] <= z1)) o.push(rc(w, 'fill="#23201b"'));
     if (big) o.push(tx(18.3, z0 - .15, 'Outside stair', .3), lv ? tx(19.5, 19.0, 'Sauna', .34) + tx(17.51, 19.55, 'Shower', .22) : tx(17.7, 13.85, 'Store', .32)); }
   if (big) o.push(lv ? '' : '<path d="M2.5 7.96V14.24" fill="none" stroke="#6c6355" stroke-width=".04" stroke-dasharray=".2 .12"/>');
-  if (site) o.push(tx(17.75, 3.45, 'Parking A', .36), tx(5.3, .69, 'Braai', .36), tx(17.45, .86, 'Bin A', .26)); if (lv && big) o.push(tx(6.4, 11.82, 'Fire', .34), tx(7.0, 8.48, 'Braai', .34), tx(10.31, 8.47, 'Sink', .3));
+  if (site) o.push(tx(17.75, 3.45, 'Parking A', .36), tx(5.3, .69, 'Braai', .36), tx(17.45, .86, 'Bin A', .26)); if (lv && big) o.push(tx(6.4, 11.82, 'Fire', .34), tx(7.0, 8.48, 'Braai', .34), tx(8.68, 8.47, 'Sink', .3));
   if (site) o.push('<path d="M20.1 21.9v-1.2m-.25 .4l.25 -.4l.25 .4" fill="none" stroke="#23201b" stroke-width=".06"/>', tx(19.6, 21.7, 'N', .5));
   return `<svg viewBox="${vb.join(' ')}" xmlns="http://www.w3.org/2000/svg" font-family="Figtree,Arial,sans-serif" role="${big ? 'img' : 'group'}" aria-label="${lv ? 'Upper floor' : 'Ground floor'} plan">${o.join('')}</svg>`;
 }

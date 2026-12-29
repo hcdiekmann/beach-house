@@ -219,6 +219,8 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
     floors.push({ r: [S.x0, S.z0, S.x1, S.z1], ramp: (x, z) => F0 + (z - S.z0) / (S.z1 - S.z0) * (F1 - F0) });
   }
 
+  const frost = (ax, p, a, b, y0, y1) => { // one pane of frosted glass between two pillars, in a slim steel channel
+    const put = (m, s, e, lo, hi, t, o) => ax === 'x' ? box(m, s, lo, p - t, e, hi, p + t, o) : box(m, p - t, lo, s, p + t, hi, e, o); put('steel', a, b, y0, y0 + 0.05, 0.025); put('frosted', a + 0.01, b - 0.01, y0 + 0.05, y1, 0.009, { cell: 0.25 }); };
   // ---------- roofs ----------
   const tm = Math.tan(PLAN.pitch * Math.PI / 180), sb = PLAN.south, se = sb + 0.5, th = 0.17;
   const roof = (h, polys, under) => polys.forEach(P => { // polygons given as [x, z, distance in from the wall line]
@@ -236,8 +238,9 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
     box('plaster', 5.3, RT, 8.0, 5.9, RT + 1.7, 8.56); box('plaster', 5.3, RT + 1.7, 8.0, 6.5, 7.35, 8.56); box('zinc', 5.26, 5.66, 7.96, 6.54, 6.16, 8.6); box('stone', 5.24, 7.35, 7.94, 6.56, 7.41, 8.62); for (const x of [5.6, 6.2]) { cyl('black', x, 7.41, 8.28, 0.1, 0.1, 0.16, 16); cyl('black', x, 7.57, 8.28, 0.17, 0.17, 0.02, 16); } solid(5.3, RT, 8.0, 5.9, 7.3, 8.56); plan[1].walls.push([5.3, 8.0, 5.9, 8.56]); // one chimney with two flues, for the fireplace in the hall and the braai beside it, through the eave and above the ridge
     const wallTop = (...q) => { box('plaster', q[0], RT, q[1], q[2], RT + 1.1, q[3]); box('stone', q[0] - 0.03, RT + 1.1, q[1] - 0.03, q[2] + 0.03, RT + 1.14, q[3] + 0.03); solid(q[0], RT, q[1], q[2], RT + 1.14, q[3]); plan[1].walls.push(q); };
     wallTop(15.13, 7.7, 15.25, 13.2); wallTop(13.0, 7.7, 15.13, 7.82); box('stone', 13.0, RT - 0.05, 7.7, 15.13, RT, 8.0, { cell: 0.22 }); // solid towards the street, open at the outside stair
-    for (let i = 0; i < 6; i++) { const z = 8.0 + i * 1.226; box('slat', 3.27, RT, z, 3.34, RT + 1.05, z + 0.07, { grain: 'y' }); }
-    box('slat', 3.265, RT + 1.05, 8.0, 3.345, RT + 1.1, 14.2, { grain: 'z' }); wires(3.305, 8.0, 3.305, 14.2, RT, 1.05); solid(3.25, RT, 8.0, 3.35, RT + 1.1, 14.2); plan[1].walls.push([3.28, 8.0, 3.33, 14.2]); // timber posts and handrail with stainless wires towards the sea, as on the balconies
+    { const n = 4, w = 6.2 / n; // towards the sea: frameless clear glass, clamped in a steel channel sunk into the floor build-up, with a slim rail on top that is fixed to both wings
+      box('steel', 3.265, RT, 8.0, 3.345, RT + 0.03, 14.2); box('steel', 3.285, RT + 1.075, 8.0, 3.325, RT + 1.1, 14.2); for (let i = 0; i < n; i++) box('glass', 3.294, RT + 0.03, 8.0 + i * w + 0.006, 3.316, RT + 1.075, 8.0 + (i + 1) * w - 0.006, { cell: 3 }); }
+    solid(3.25, RT, 8.0, 3.355, RT + 1.1, 14.2); plan[1].walls.push([3.28, 8.0, 3.33, 14.2]);
   }
   // north wing: hipped all round
   roof(Mr, [[[13.5, 2.5, -.5], [2.75, 2.5, -.5], [5.75, 5.5, 2.5], [10.5, 5.5, 2.5]], [[2.75, 2.5, -.5], [2.75, 8.5, -.5], [5.75, 5.5, 2.5]], [[2.75, 8.5, -.5], [13.5, 8.5, -.5], [10.5, 5.5, 2.5], [5.75, 5.5, 2.5]], [[13.5, 8.5, -.5], [13.5, 2.5, -.5], [10.5, 5.5, 2.5]]]);
@@ -285,8 +288,6 @@ x: [3.25, 3.55, 4.855, 6.345, 6.6, 6.75, 7.4, 7.55, 8.6, 8.75, 9, 9.15, 9.35, 9.
   pipe('zinc', 3.2, 0.13, 8.1, 0.035, 0.035, RT - 0.2 - 0.13, 12); box('zinc', 13.02, RT - 0.42, 7.5, 13.22, RT - 0.2, 7.7); pipe('zinc', 13.12, 0.02, 7.6, 0.035, 0.035, RT - 0.44, 12); // down the beach front, and in the corner beside unit A
 
   // ---------- flat roof of the garage extension: the gym deck, level with the upper floor. Its wall beside the stair follows with the stair ----------
-  const frost = (ax, p, a, b, y0, y1) => { // one pane of frosted glass between two pillars, in a slim steel channel
-    const put = (m, s, e, lo, hi, t, o) => ax === 'x' ? box(m, s, lo, p - t, e, hi, p + t, o) : box(m, p - t, lo, s, p + t, hi, e, o); put('steel', a, b, y0, y0 + 0.05, 0.025); put('frosted', a + 0.01, b - 0.01, y0 + 0.05, y1, 0.009, { cell: 0.25 }); };
   const DK = PLAN.DK, DW = 15.25, DE = 20.75, DN = 14.2, DS = 20.3, DT = DK + 1.1; // DT = top of the guard walls
   {
     box('plaster', DW, GP, DN + 0.1, DE - 0.15, DK - 0.05, DS - 0.15, { cell: 0.3, skip: 'nsew' }); quad('stone', [DW, DK, DS - 0.15], [DE - 0.15, DK, DS - 0.15], [DE - 0.15, DK, DN + 0.1], [DW, DK, DN + 0.1], { cell: 0.2 }); floors.push({ r: [DW, DN + 0.1, DE, DS], y: DK });
